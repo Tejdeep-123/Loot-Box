@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lootbox - Apps, Games & Books Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-brand">
+            <div class="logo" onclick="navigate('home')">Lootbox</div>
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search exactly what you need..."
+                    onkeyup="handleSearch(event)">
+            </div>
+        </div>
+        <div class="nav-links">
+            <a onclick="toggleTheme()" id="theme-toggle" title="Toggle Light/Dark Mode">☀️</a>
+            <a onclick="navigate('home')" id="nav-home" class="active">Home</a>
+            <a onclick="navigate('games')" id="nav-games">Games</a>
+            <a onclick="navigate('apps')" id="nav-apps">Apps</a>
+            <a onclick="navigate('books')" id="nav-books">Books</a>
+            <a onclick="navigate('profile')" id="nav-profile">Profile</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="search-page" class="page">
+            <h2 class="section-title">Search Results</h2>
+            <div id="search-content" class="grid-5"></div>
+        </div>
+
+        <div id="home" class="page active">
+            <div class="slider-container">
+                <div class="slider" id="mainSlider"></div>
+                <button class="slider-btn prev-btn" id="prevSlide"><i>◀</i></button>
+                <button class="slider-btn next-btn" id="nextSlide"><i>▶</i></button>
+                <div class="dots" id="sliderDots"></div>
+            </div>
+            <div id="home-content"></div>
+        </div>
+
+        <div id="games" class="page"></div>
+        <div id="apps" class="page"></div>
+
+        <div id="books" class="page">
+            <h2 class="section-title">Trending & Famous Books</h2>
+            <div id="books-content"></div>
+        </div>
+
+        <div id="profile" class="page">
+            <div class="form-container">
+                <h2 style="margin-bottom: 1.5rem; text-align: center; color: var(--text-main);">Account Profile</h2>
+                <div id="auth-status"
+                    style="color:var(--primary); text-align:center; margin-bottom: 1rem; display:none;">Successfully
+                    Logged In!</div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="fname" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" required placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" required placeholder="Set a password">
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Login / Register</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="detail" class="page">
+            <div class="detail-header">
+                <img id="det-img" src="" alt="App Icon">
+                <div class="detail-info">
+                    <h1 id="det-name">App Name</h1>
+                    <p id="det-cat">Category • Verified</p>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="handleInstall()">Install</button>
+                        <button class="btn btn-secondary" onclick="goBack()">Cancel / Back</button>
+                    </div>
+                </div>
+            </div>
+            <div class="desc-box">
+                <h3 style="margin-bottom: 1rem; color: var(--text-main);">About this</h3>
+                <p id="det-desc">App Description goes here...</p>
+            </div>
+            <h3 style="margin-bottom: 1rem; color: var(--text-main);">Suggested for you</h3>
+            <div id="suggested-content" class="grid-5"></div>
+        </div>
+
+    </div>
+
+    <div class="overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <h2 style="color:var(--text-main);" id="loading-text">Downloading...</h2>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
